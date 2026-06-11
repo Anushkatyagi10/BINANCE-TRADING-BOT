@@ -105,3 +105,4 @@ This runs all 18 unit tests covering input validation, API client mock behaviors
 ```bash
 python3 -m trading_bot.cli ... --log-file logs/market_order.log
 ```
+AUTHOR - ANUSHKA TYAGI
