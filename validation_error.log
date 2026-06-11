@@ -1,0 +1,9 @@
+2026-06-02 21:23:03 | ERROR | trading_bot | Bot execution failed: quantity must be greater than 0.
+Traceback (most recent call last):
+  File "/Users/navanshu/nushproject/trading_bot/cli.py", line 93, in main
+    order_request = validate_order_input(
+  File "/Users/navanshu/nushproject/trading_bot/validators.py", line 53, in validate_order_input
+    parsed_quantity = _parse_positive_decimal(quantity, "quantity")
+  File "/Users/navanshu/nushproject/trading_bot/validators.py", line 25, in _parse_positive_decimal
+    raise ValidationError(f"{field_name} must be greater than 0.")
+trading_bot.exceptions.ValidationError: quantity must be greater than 0.

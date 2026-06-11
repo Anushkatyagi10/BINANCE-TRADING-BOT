@@ -1,0 +1,14 @@
+2026-06-02 21:35:19 | INFO | trading_bot | Order request summary | symbol=BTCUSDT | side=SELL | type=LIMIT | quantity=0.001 | price=80000
+2026-06-02 21:35:19 | INFO | trading_bot | API request | method=POST | url=https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.001', 'newOrderRespType': 'RESULT', 'price': '80000', 'timeInForce': 'GTC', 'timestamp': 1780416319990}
+2026-06-02 21:35:20 | ERROR | trading_bot | API error | status=401 | code=-2014 | message=API-key format invalid. | response={'code': -2014, 'msg': 'API-key format invalid.'}
+2026-06-02 21:35:20 | ERROR | trading_bot | Bot execution failed: Binance API error (-2014): API-key format invalid.
+Traceback (most recent call last):
+  File "/Users/navanshu/nushproject/trading_bot/cli.py", line 117, in main
+    result = order_service.place_order(order_request)
+  File "/Users/navanshu/nushproject/trading_bot/orders.py", line 56, in place_order
+    response = self.client.create_order(params)
+  File "/Users/navanshu/nushproject/trading_bot/client.py", line 149, in create_order
+    return self._signed_post("/fapi/v1/order", params)
+  File "/Users/navanshu/nushproject/trading_bot/client.py", line 97, in _signed_post
+    raise APIError(f"Binance API error ({code}): {msg}", code=code)
+trading_bot.exceptions.APIError: Binance API error (-2014): API-key format invalid.
